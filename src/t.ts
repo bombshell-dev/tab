@@ -169,11 +169,21 @@ export class RootCommand extends Command {
       if (arg.startsWith('-')) {
         i++;
 
-        const option = this.findOptionInScope(matchedCommand ?? this, arg);
+        const [optionName] = arg.split('=');
+        const hasInlineValue = arg.includes('=');
+        const option = this.findOptionInScope(
+          matchedCommand ?? this,
+          optionName
+        );
         const isBoolean = option?.isBoolean ?? false;
 
         // skip the next argument if this is not a boolean option and the next arg doesn't start with -
-        if (!isBoolean && i < args.length && !args[i].startsWith('-')) {
+        if (
+          !hasInlineValue &&
+          !isBoolean &&
+          i < args.length &&
+          !args[i].startsWith('-')
+        ) {
           i++;
         }
       } else {
@@ -211,15 +221,17 @@ export class RootCommand extends Command {
       if (arg.startsWith('-')) {
         i++;
 
+        const [optionName] = arg.split('=');
+        const hasInlineValue = arg.includes('=');
         let isBoolean = false;
 
-        const rootOption = this.findOption(this, arg);
+        const rootOption = this.findOption(this, optionName);
         if (rootOption) {
           isBoolean = rootOption.isBoolean ?? false;
         } else {
           // subcommand options
           for (const [, command] of this.commands) {
-            const option = this.findOption(command, arg);
+            const option = this.findOption(command, optionName);
             if (option) {
               isBoolean = option.isBoolean ?? false;
               break;
@@ -228,7 +240,12 @@ export class RootCommand extends Command {
         }
 
         // skip the next argument if this is not a boolean option and the next arg doesn't start with -
-        if (!isBoolean && i < args.length && !args[i].startsWith('-')) {
+        if (
+          !hasInlineValue &&
+          !isBoolean &&
+          i < args.length &&
+          !args[i].startsWith('-')
+        ) {
           i++;
         }
       } else {
@@ -280,6 +297,10 @@ export class RootCommand extends Command {
 
     // previous argument was an option, check if it expects a value
     if (lastPrevArg?.startsWith('-')) {
+      if (lastPrevArg.includes('=')) {
+        return false;
+      }
+
       let option: Option | undefined;
 
       if (this.optionLookupMode) {
