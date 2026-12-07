@@ -81,6 +81,27 @@ describe.each(cliTools)('cli completion tests for %s', (cliTool) => {
     });
   });
 
+  describe('inline option value handling', () => {
+    test.each(['--port=3000', '-p=3000'])(
+      'should complete subcommands after %s',
+      async (option) => {
+        const output = await runCommand(`${commandPrefix} dev ${option} ""`);
+        expect(output).toContain('build');
+        expect(output).toContain('start');
+      }
+    );
+
+    test.each(['--port=3000', '-p=3000'])(
+      'should not swallow a following subcommand after %s',
+      async (option) => {
+        const output = await runCommand(
+          `${commandPrefix} dev ${option} build ""`
+        );
+        expect(output.trim()).toBe(':4');
+      }
+    );
+  });
+
   describe('boolean option handling', () => {
     it('should complete subcommands and arguments after boolean options', async () => {
       const command = `${commandPrefix} dev --verbose ""`;
