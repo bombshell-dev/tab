@@ -1,5 +1,14 @@
 # @bombsh/tab
 
+## 0.0.24
+
+### Patch Changes
+
+- d5d214a: fix: stop completing a root command argument again after it has been given
+- c827794: chore: ship the MIT license file
+- e3e17db: fix: handle completions after inline option values
+- 5e30788: fix: keep the shell directive set by an option or argument handler, so handlers can enable file and directory completion
+
 ## 0.0.23
 
 ### Patch Changes
