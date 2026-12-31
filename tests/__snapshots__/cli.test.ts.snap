@@ -341,8 +341,7 @@ vite.config.js	Vite config file
 `;
 
 exports[`cli completion tests for citty > --config option tests > should not suggest --config after it has been used 1`] = `
-"--project	Project name
---config	Use specified config file
+"--config	Use specified config file
 --mode	Set env mode
 --logLevel	info | warn | error | silent
 :4
@@ -375,8 +374,7 @@ exports[`cli completion tests for citty > cli option exclusion tests > should no
 exports[`cli completion tests for citty > cli option value handling > should handle unknown options with no completions 1`] = `":4"`;
 
 exports[`cli completion tests for citty > cli option value handling > should not show duplicate options 1`] = `
-"--project	Project name
---config	Use specified config file
+"--config	Use specified config file
 --mode	Set env mode
 --logLevel	info | warn | error | silent
 :4
@@ -558,8 +556,7 @@ exports[`cli completion tests for citty > root command option tests > should com
 `;
 
 exports[`cli completion tests for citty > root command option tests > should complete root command options after project argument 1`] = `
-"--project	Project name
---config	Use specified config file
+"--config	Use specified config file
 --mode	Set env mode
 --logLevel	info | warn | error | silent
 :4
@@ -607,8 +604,7 @@ exports[`cli completion tests for citty > short flag handling > should handle sh
 `;
 
 exports[`cli completion tests for citty > short flag handling > should not show duplicate options when short flag is used 1`] = `
-"--project	Project name
---config	Use specified config file
+"--config	Use specified config file
 --mode	Set env mode
 --logLevel	info | warn | error | silent
 :4

@@ -70,6 +70,8 @@ async function handleSubCommands(
     if (config.args) {
       for (const [argName, argConfig] of Object.entries(config.args)) {
         const conf = argConfig as ArgDef;
+        if (conf.type === 'positional') continue;
+
         // alias (if exists)
         const shortFlag =
           typeof conf === 'object' && 'alias' in conf
@@ -145,6 +147,7 @@ export default async function tab<TArgs extends ArgsDef>(
   if (instance.args) {
     for (const [argName, argConfig] of Object.entries(instance.args)) {
       const conf = argConfig as ArgDef;
+      if (conf.type === 'positional') continue;
 
       const shortFlag =
         typeof conf === 'object' && 'alias' in conf

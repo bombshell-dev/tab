@@ -449,6 +449,21 @@ describe.each(cliTools)('cli completion tests for %s', (cliTool) => {
   });
 });
 
+describe('Citty positional arguments', () => {
+  const commandPrefix = 'pnpm tsx examples/demo.citty.ts complete --';
+
+  it('only suggests named options at the root', async () => {
+    const output = await runCommand(`${commandPrefix} --`);
+    expect(output).toContain('--config');
+    expect(output).not.toContain('--project');
+  });
+
+  it('does not suggest positional names as flags on a subcommand', async () => {
+    const output = await runCommand(`${commandPrefix} copy --`);
+    expect(output.trim()).toBe(':4');
+  });
+});
+
 // Add specific tests for Commander
 describe('commander specific tests', () => {
   it('should complete commands', async () => {
